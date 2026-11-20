@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Atelier Motor: concesionario de automóviles de lujo. Explora la colección, personaliza tu auto y simula tu financiación al instante." />
+  <meta property="og:title" content="Atelier Motor · Automóviles de lujo" />
+  <meta property="og:description" content="Elige, personaliza y cotiza tu próximo automóvil de lujo." />
+  <title>Atelier Motor · Simulador de cotización de autos de lujo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Aviso temporizado (setTimeout) -->
+  <aside id="aviso-promo" class="aviso" role="status" hidden>
+    <p class="aviso__texto">
+      Beneficio de bienvenida: cotiza hoy y accede a una tasa preferencial de <strong id="aviso-tasa">1,00%</strong> mensual.
+    </p>
+    <div class="aviso__acciones">
+      <button type="button" class="boton boton--claro" id="aviso-activar">Activar tasa</button>
+      <button type="button" class="boton boton--texto" id="aviso-cerrar">Cerrar</button>
+    </div>
+  </aside>
+
+  <header class="hero">
+    <nav class="hero__nav" aria-label="Principal">
+      <span class="marca">Atelier Motor</span>
+      <div class="hero__enlaces">
+        <a href="#coleccion">Colección</a>
+        <a href="#cotizacion">Cotizador</a>
+      </div>
+    </nav>
+
+    <div class="hero__grid">
+      <div class="hero__texto">
+        <p class="eyebrow">Concesionario de automóviles de lujo</p>
+        <h1>Elige el auto. Nosotros hacemos las cuentas.</h1>
+        <p class="hero__parrafo">
+          Explora la colección, elige el color y la personalización, y conoce al instante tu cuota inicial, tu cuota mensual y el costo total de tu financiación.
+        </p>
+        <a class="boton boton--grande-inline" href="#coleccion">Explorar la colección</a>
+
+        <dl class="hero__stats">
+          <div><dt>Modelos disponibles</dt><dd id="stat-modelos">8</dd></div>
+          <div><dt>Tasa mensual desde</dt><dd id="stat-tasa">1,00%</dd></div>
+          <div><dt>Respuesta del asesor</dt><dd>24 h</dd></div>
+        </dl>
+      </div>
+      <div id="hero-imagen" class="hero__imagen"></div>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section id="coleccion" class="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="catalogo__cabecera">
+        <h2 id="titulo-catalogo">Colección disponible</h2>
+        <p id="tasa-dia" class="tasa-dia" hidden></p>
+      </div>
+
+      <div class="herramientas">
+        <div class="herramientas__buscar">
+          <label for="buscar" class="visualmente-oculto">Buscar por marca o modelo</label>
+          <input id="buscar" type="search" placeholder="Buscar marca o modelo…" autocomplete="off" />
+        </div>
+
+        <div class="herramientas__orden">
+          <label for="orden">Ordenar por</label>
+          <select id="orden">
+            <option value="destacados">Destacados</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="potencia-desc">Potencia: mayor a menor</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="herramientas herramientas--filtros">
+        <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría"></div>
+        <label class="casilla">
+          <input type="checkbox" id="solo-favoritos" />
+          Solo favoritos
+        </label>
+      </div>
+
+      <label class="casilla casilla--simular">
+        <input type="checkbox" id="simular-error" />
+        Simular error de conexión (para probar el manejo de errores)
+      </label>
+
+      <p id="estado-carga" class="estado" role="status" hidden>Cargando la colección…</p>
+
+      <div id="error-carga" class="error-carga" role="alert" hidden>
+        <p id="error-carga-texto"></p>
+        <button type="button" class="boton" id="reintentar">Reintentar</button>
+      </div>
+
+      <div id="lista-autos" class="autos" aria-live="polite"></div>
+      <p id="sin-resultados" class="vacio" hidden>No encontramos modelos con esos filtros. Prueba con otra búsqueda.</p>
+    </section>
+
+    <aside id="cotizacion" class="cotizacion" aria-labelledby="titulo-cotizacion">
+      <h2 id="titulo-cotizacion">Tu cotización</h2>
+
+      <p id="sin-auto" class="vacio">Elige un modelo de la colección para comenzar tu cotización.</p>
+
+      <div id="detalle" hidden>
+        <div id="preview" class="preview"></div>
+
+        <p class="auto-elegido">
+          <span id="auto-categoria" class="auto-elegido__categoria"></span>
+          <span id="auto-nombre" class="auto-elegido__nombre"></span>
+        </p>
+
+        <fieldset class="grupo">
+          <legend>Color: <span id="color-nombre"></span></legend>
+          <div id="colores" class="colores" role="radiogroup" aria-label="Color de la carrocería"></div>
+        </fieldset>
+
+        <fieldset class="grupo">
+          <legend>Personalización</legend>
+          <div id="lista-extras"></div>
+        </fieldset>
+
+        <div class="financiacion">
+          <label for="cuota-pct">Cuota inicial: <output id="cuota-pct-valor">30%</output></label>
+          <input id="cuota-pct" type="range" min="20" max="70" step="5" value="30" />
+
+          <label for="plazo">Plazo</label>
+          <select id="plazo"></select>
+        </div>
+
+        <p class="cuota">
+          <span class="cuota__etiqueta">Cuota mensual</span>
+          <span id="res-cuota" class="cuota__valor">$0</span>
+        </p>
+
+        <dl class="resumen">
+          <div><dt>Precio con personalización</dt><dd id="res-precio">$0</dd></div>
+          <div><dt>Cuota inicial</dt><dd id="res-inicial">$0</dd></div>
+          <div><dt>Valor a financiar</dt><dd id="res-financiado">$0</dd></div>
+          <div><dt>Tasa mensual</dt><dd id="res-tasa">0%</dd></div>
+          <div><dt>Intereses totales</dt><dd id="res-intereses">$0</dd></div>
+          <div class="resumen__final"><dt>Total a pagar</dt><dd id="res-total">$0</dd></div>
+        </dl>
+
+        <form id="form-solicitud" class="datos" novalidate>
+          <h3>Solicitar propuesta</h3>
+
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" type="text" autocomplete="name" />
+
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" type="email" autocomplete="email" />
+
+          <label for="fecha">Fecha para visitar el showroom</label>
+          <input id="fecha" type="date" />
+
+          <button type="submit" id="btn-solicitar" class="boton boton--grande">Enviar solicitud</button>
+        </form>
+      </div>
+
+      <p id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
+    </aside>
+  </main>
+
+  <!-- Barra de comparación -->
+  <div id="barra-comparar" class="barra-comparar" hidden>
+    <p id="barra-texto"></p>
+    <div>
+      <button type="button" class="boton" id="btn-comparar">Comparar</button>
+      <button type="button" class="boton boton--texto-claro" id="btn-limpiar-comparar">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- Ventana de detalle -->
+  <dialog id="modal-auto" class="modal" aria-labelledby="modal-titulo">
+    <div id="modal-contenido"></div>
+  </dialog>
+
+  <!-- Ventana de comparación -->
+  <dialog id="modal-comparar" class="modal modal--ancho" aria-labelledby="comparar-titulo">
+    <div id="comparar-contenido"></div>
+  </dialog>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+  <footer class="pie">
+    <p>Simulador académico · Pre-Entrega 9: Asincronismo y Promesas. Precios, especificaciones y tasas son valores ilustrativos; las fotografías pertenecen a sus autores (ver créditos en el README).</p>
+  </footer>
+</body>
+</html>

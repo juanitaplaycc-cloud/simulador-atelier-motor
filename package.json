@@ -1,0 +1,11 @@
+{
+  "name": "atelier-motor",
+  "version": "1.0.0",
+  "description": "Simulador de cotización de autos de lujo · Pre-Entrega 9: Asincronismo y Promesas (Coderhouse)",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve . -l 5500",
+    "verificar": "node scripts/verificar.js"
+  },
+  "author": "Juanita Callejas"
+}

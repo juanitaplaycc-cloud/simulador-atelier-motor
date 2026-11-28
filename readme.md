@@ -5,7 +5,7 @@ Autora: Juanita Callejas
 
 Simulador de un concesionario de autos de lujo. El usuario explora la colección, elige un modelo, lo personaliza (color y extras), calcula su cuota de financiación y envía una solicitud de visita al showroom.
 
-> 🔗 **Demo (GitHub Pages):** `https://https://github.com/juanitaplaycc-cloud/simulador-atelier-motor.git`
+> 🔗 **Demo (GitHub Pages):** `https://github.com/juanitaplaycc-cloud/simulador-atelier-motor.git`
 
 ---
 
@@ -24,8 +24,7 @@ El proyecto es estático (HTML + CSS + JavaScript). No necesita instalar depende
 
 **Opción C. Clonar y servir desde la terminal**
 ```bash
-git clone https://github.com/TU-USUARIO/NOMBRE-DEL-REPO.git
-cd NOMBRE-DEL-REPO
+git clone https://github.com/juanitaplaycc-cloud/simulador-atelier-motor.git
 npm start            # sirve el proyecto en http://localhost:5500
 # o, sin Node:  python3 -m http.server 5500
 ```
@@ -68,7 +67,7 @@ Cada criterio de la rúbrica tiene su evidencia en el código y los pasos para c
 │   └── style.css       ← <link rel="stylesheet" href="css/style.css" />
 ├── js/
 │   └── main.js         ← <script src="js/main.js" defer></script>
-├── img/                ← fotografías de los modelos (ver img/LEEME.txt)
+├── img/                ← fotografías de los modelos (ver img)
 ├── docs/
 │   ├── EVIDENCIAS.md   ← evidencias por criterio
 │   └── capturas/       ← capturas de pantalla

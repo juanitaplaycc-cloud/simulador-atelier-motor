@@ -25,8 +25,7 @@ El proyecto es estático (HTML + CSS + JavaScript). No necesita instalar depende
 **Opción C. Clonar y servir desde la terminal**
 ```bash
 git clone https://github.com/juanitaplaycc-cloud/simulador-atelier-motor.git
-npm start            # sirve el proyecto en http://localhost:5500
-# o, sin Node:  python3 -m http.server 5500
+npm start   
 ```
 
 ---
